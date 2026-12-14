@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3A1630">
+  <title>Rusticus</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <img src="icons/badge-96.png" alt="" class="top-mark" width="30" height="30">
+    <div>
+      <h1>Rusticus</h1>
+      <p class="top-sub" id="date"></p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="install" hidden>
+      <h2>Zainstaluj aplikację</h2>
+      <p>Wtedy Rusticus ma własną ikonę na ekranie głównym i pewniej dostarcza powiadomienia.</p>
+      <button type="button" class="btn primary" id="install-btn" hidden>Zainstaluj</button>
+      <p class="hint" id="install-hint">W Chrome: menu ⋮ → <strong>Zainstaluj aplikację</strong> (albo „Dodaj do ekranu głównego”).</p>
+    </section>
+
+    <section class="card" id="nokey" hidden>
+      <h2>Brak klucza z komputera</h2>
+      <p>Otwórz tę aplikację z kodu QR w Asystencie na komputerze: zasobnik → <strong>Telefon (powiadomienia)…</strong></p>
+    </section>
+
+    <section class="card" id="enable" hidden>
+      <h2>Powiadomienia</h2>
+      <p>Przypomnienia, rachunek dnia i wyniki zadań w tle z komputera będą przychodzić tutaj.</p>
+      <button type="button" class="btn primary" id="enable-btn">Włącz powiadomienia</button>
+      <p class="error" id="enable-error" hidden></p>
+    </section>
+
+    <section class="card" id="pair" hidden>
+      <h2>Kod parowania</h2>
+      <p>Wklej go w Asystencie na komputerze, w oknie <strong>Telefon</strong>. Najłatwiej: udostępnij go sobie mailem albo w notatce.</p>
+      <textarea id="code" readonly rows="4"></textarea>
+      <div class="row">
+        <button type="button" class="btn primary" id="share">Udostępnij</button>
+        <button type="button" class="btn" id="copy">Kopiuj</button>
+        <button type="button" class="btn" id="pair-done">Gotowe</button>
+      </div>
+      <p class="hint" id="copied" hidden>Skopiowane.</p>
+    </section>
+
+    <section>
+      <div class="list-head">
+        <h2>Ostatnie wiadomości</h2>
+        <button type="button" class="link" id="show-code" hidden>Kod parowania</button>
+      </div>
+      <ol class="list" id="list"></ol>
+      <p class="empty" id="empty">Na razie cisza. Tu pojawią się przypomnienia i wyniki zadań Rusticusa.</p>
+    </section>
+  </main>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
